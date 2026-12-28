@@ -2,16 +2,12 @@
 
 Cálculo con listas y matrices al estilo NumPy para [spork-basic](https://github.com/unoudos/spork-basic) (`spk`).
 
-## Requisitos
-
-Un `spk` compilado desde la última versión de `spork-basic` (commit `4bcbeaf` o posterior). Con uno anterior sale `decorador no soportado`.
+**numspk ya viene incluida en [spork-basic](https://github.com/unoudos/spork-basic):** no hace falta copiar nada. La versión al día está allí, en `lib/mat/numspk.sb`.
 
 ## Uso
 
-Copia `numspk.sb` junto a tu programa:
-
 ```
-import "numspk" as np
+import numspk as np
 
 var a = np.linspace(0.0, 1.0, 5)
 var b = np.unos(5)
@@ -29,24 +25,15 @@ print(np.matmul(m, np.identidad(2)).d)
 - **Resumen:** `total`, `punto`, `media`, `desviacion`, `maximo`, `minimo`, `posmax`, `posmin`, `acumulada`
 - **Filtrar:** `mayores`, `menores`, `cuenta`, `filtra`, `donde`, `ordena`
 - **Matrices:** `matriz`, `ceros_m`, `identidad`, `elem`, `traspuesta`, `matmul`
+- **Por filas y columnas:** `sumas_filas`, `medias_filas`, `maximos_filas`, `minimos_filas` y las mismas acabadas en `_cols`
 
 ## Rendimiento
 
-Una sola pasada en un PC con Windows (100 repeticiones sobre 1.000.000 de elementos; las matrices, una vez). Son tiempos cortos y varían, así que tómalos como orientación.
-
-| Operación | bucle en spk | numspk | NumPy |
-|---|---|---|---|
-| a + b | 70 ms | 60 ms | 43 ms |
-| Suma total | 40 ms | 18 ms | 19 ms |
-| Producto escalar | 67 ms | 33 ms | 12 ms |
-| Raíz cuadrada | 112 ms | 57 ms | 56 ms |
-| Matrices 500×500 | 168 ms | 3 ms | 13 ms |
-
-Para repetirlo: `spk bench.sb` y `python bench.py`.
+El benchmark actual y la comparación con NumPy están en `example/numspk/` de `spork-basic` (`spk bench.sb` y `python bench.py`).
 
 ## Pruebas
 
-`spk prueba_numspk.sb` termina con `fallos: 0`.
+En `spork-basic`: `spk example/numspk/prueba_numspk.sb` termina con `fallos: 0`.
 
 ## Licencia
 
